@@ -1,0 +1,8 @@
+name: astrbot_plugin_douyin_daily
+display_name: 抖音日报
+desc: 每天定时用抖音小号刷推荐流，挑出精选视频分享到指定会话，可选自动或半自动发表评论。
+help: 发送「抖音日报 状态」查看状态；管理员可用「抖音日报 立即执行/开启/关闭/绑定」。
+version: v1.0.0
+author: chenxi-skten
+repo: https://github.com/chenxi-skten/astrbot_plugin_douyin_daily
+astrbot_version: ">=4.29.4"

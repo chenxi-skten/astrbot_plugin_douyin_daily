@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Plugin runtime data: cookies, credentials, counters
+data/
+cookies/
+*.cookie
+*.cookies
+state.json
+*credential*.json
+douyin_credential.json
+
+# Playwright / browser artifacts
+.pw-browsers/
+.pw-tmp/
+playwright-report/
+test-results/
+
+# Local test scaffolding
+_astrbot_dev/
+tests/.cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs and environment
+*.log
+.env
+.env.*

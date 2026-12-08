@@ -1,0 +1,3 @@
+# AstrBot has specified dependencies that are no longer filled in here
+
+playwright>=1.49.0,<2.0.0
