@@ -1,0 +1,162 @@
+{
+  "enabled": {
+    "description": "启用每日抖音日报",
+    "hint": "关闭后不会按定时执行，手动指令「抖音日报 立即执行」仍然可用。",
+    "type": "bool",
+    "default": true
+  },
+  "schedule": {
+    "description": "定时执行设置",
+    "type": "object",
+    "collapsed": false,
+    "items": {
+      "time": {
+        "description": "每天执行时间",
+        "hint": "24 小时制 HH:MM，使用 AstrBot 配置的时区。默认 21:00。启动时不会补跑当天已过的时间点。",
+        "type": "string",
+        "default": "21:00"
+      },
+      "max_runs_per_day": {
+        "description": "每天最多执行次数",
+        "hint": "含手动「立即执行」。达到上限后当天不再执行，防止误触频繁刷取。",
+        "type": "int",
+        "default": 3,
+        "slider": { "min": 1, "max": 10, "step": 1 }
+      }
+    }
+  },
+  "browse": {
+    "description": "刷视频设置",
+    "type": "object",
+    "collapsed": false,
+    "items": {
+      "video_count": {
+        "description": "每次刷取的视频条数",
+        "hint": "默认 10 条。条数越多耗时越长、风控风险越高，不建议超过 20。",
+        "type": "int",
+        "default": 10,
+        "slider": { "min": 1, "max": 30, "step": 1 }
+      },
+      "dwell_min_seconds": {
+        "description": "单条视频最短停留秒数",
+        "hint": "默认 5 秒。每条会在这个区间内随机取一个停留时长，模拟真人节奏。",
+        "type": "int",
+        "default": 5,
+        "slider": { "min": 1, "max": 60, "step": 1 }
+      },
+      "dwell_max_seconds": {
+        "description": "单条视频最长停留秒数",
+        "hint": "默认 20 秒。必须大于等于最短停留秒数。",
+        "type": "int",
+        "default": 20,
+        "slider": { "min": 2, "max": 120, "step": 1 }
+      },
+      "headless": {
+        "description": "无头模式运行浏览器",
+        "hint": "默认开启。关闭后会弹出可见的浏览器窗口，仅建议在排查问题时临时关闭。",
+        "type": "bool",
+        "default": true
+      }
+    }
+  },
+  "share": {
+    "description": "分享设置",
+    "type": "object",
+    "collapsed": false,
+    "items": {
+      "target": {
+        "description": "日报发送目标会话",
+        "hint": "不要手动填写。请在目标会话（群聊或私聊）中由管理员发送指令「抖音日报 绑定」，插件会自动记录该会话。",
+        "type": "string",
+        "default": ""
+      },
+      "pick_count": {
+        "description": "每天挑选分享的条数",
+        "hint": "从刷到的视频里挑这么多条分享，默认 3 条。若刷到的数量不足则按实际数量分享。",
+        "type": "int",
+        "default": 3,
+        "slider": { "min": 1, "max": 10, "step": 1 }
+      },
+      "use_parser": {
+        "description": "用万能解析插件发送视频",
+        "hint": "开启后优先调用 astrbot_plugin_parser 的解析能力，直接发出可播放的视频；关闭或该插件未安装时，改为发送「标题 + 链接」的文本摘要。",
+        "type": "bool",
+        "default": true
+      }
+    }
+  },
+  "comment": {
+    "description": "评论设置",
+    "type": "object",
+    "collapsed": false,
+    "items": {
+      "mode": {
+        "description": "评论模式",
+        "hint": "off = 不评论（默认）；confirm = 用 LLM 生成评论后先发给你确认，你回复「确认评论 <编号>」才真正发出；auto = 直接发出，无需确认。",
+        "type": "string",
+        "options": ["off", "confirm", "auto"],
+        "default": "off"
+      },
+      "max_per_day": {
+        "description": "每天评论条数上限",
+        "hint": "硬上限，默认 3 条。即使 auto 模式也不会超过这个数量。",
+        "type": "int",
+        "default": 3,
+        "slider": { "min": 0, "max": 10, "step": 1 }
+      },
+      "interval_min_seconds": {
+        "description": "评论最短间隔秒数",
+        "hint": "两条评论之间的随机间隔下限，默认 60 秒。",
+        "type": "int",
+        "default": 60,
+        "slider": { "min": 10, "max": 600, "step": 10 }
+      },
+      "interval_max_seconds": {
+        "description": "评论最长间隔秒数",
+        "hint": "两条评论之间的随机间隔上限，默认 300 秒。必须大于等于最短间隔。",
+        "type": "int",
+        "default": 300,
+        "slider": { "min": 20, "max": 1800, "step": 10 }
+      }
+    }
+  },
+  "network": {
+    "description": "网络设置",
+    "type": "object",
+    "collapsed": true,
+    "items": {
+      "follow_parser_proxy": {
+        "description": "跟随万能解析插件的代理设置",
+        "hint": "开启后读取 astrbot_plugin_parser 的「网络配置 → 代理地址」以及抖音解析器条目的「使用代理」开关。浏览器与所有请求走同一出口，保证登录出口与使用出口一致。插件未安装或读取失败时回退到下面的手动代理。",
+        "type": "bool",
+        "default": true
+      },
+      "proxy": {
+        "description": "手动代理地址",
+        "hint": "仅在未跟随万能解析插件时生效，例如 http://127.0.0.1:7890。留空表示直连。",
+        "type": "string",
+        "default": ""
+      }
+    }
+  },
+  "risk_control": {
+    "description": "风控自保",
+    "type": "object",
+    "collapsed": true,
+    "items": {
+      "notify_admin": {
+        "description": "异常时私聊通知管理员",
+        "hint": "遇到验证码、滑块、操作频繁、登录失效时，会停止本次任务并私聊管理员。私聊目标取 AstrBot 配置里的 admins_id 第一个。",
+        "type": "bool",
+        "default": true
+      },
+      "page_timeout_seconds": {
+        "description": "页面加载超时秒数",
+        "hint": "默认 45 秒。网络较慢或走代理时可适当调大。",
+        "type": "int",
+        "default": 45,
+        "slider": { "min": 10, "max": 180, "step": 5 }
+      }
+    }
+  }
+}
